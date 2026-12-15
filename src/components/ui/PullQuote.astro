@@ -1,0 +1,19 @@
+---
+/** Large faded decorative text beside content. Desktop only, hidden from screen readers. */
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+---
+
+<p
+  aria-hidden="true"
+  class:list={[
+    'pointer-events-none hidden font-mono text-5xl leading-tight text-text/10 select-none lg:block',
+    className,
+  ]}
+>
+  {text}
+</p>

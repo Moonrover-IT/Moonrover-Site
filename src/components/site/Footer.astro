@@ -1,0 +1,36 @@
+---
+import { mailHref, site, telHref } from '../../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-auto border-t border-surface bg-bg/80">
+  <div class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-10 text-sm text-text-muted md:flex-row md:justify-between">
+    <div class="flex flex-col gap-1">
+      <p class="font-mono text-base font-bold text-text">{site.name}</p>
+      <p>
+        {site.location.city}, {site.location.region} {site.location.postalCode}
+      </p>
+      <p>
+        <a href={telHref}>{site.phone.display}</a>
+      </p>
+      <p>
+        <a href={mailHref}>{site.email}</a>
+      </p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="flex flex-wrap gap-x-4 gap-y-2">
+        {site.footerNav.map(({ label, href }) => (
+          <li>
+            <a href={href} class="inline-flex min-h-11 items-center">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <p class="pb-6 text-center text-xs text-text-muted">
+    &copy; {year} {site.name}
+  </p>
+</footer>

@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Card from '../ui/Card.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+
+const { service } = Astro.props;
+const { title, summary, icon } = service.data;
+---
+
+<li class="flex basis-full md:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]">
+  <Card as="article" class="flex w-full flex-col gap-3">
+    <Icon name={icon} class="size-8 text-brand" />
+    <h3 class="text-xl">
+      <a href={`/services#${service.id}`} class="text-text">
+        {title}
+      </a>
+    </h3>
+    <p class="text-text-muted">{summary}</p>
+  </Card>
+</li>

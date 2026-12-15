@@ -1,0 +1,39 @@
+---
+/**
+ * Static starfield behind the page. Drawing lives in src/scripts/starfield.ts (drawStarfield).
+ * Without JavaScript the page keeps the plain --color-bg background.
+ */
+interface Props {
+  /** Stars per 10,000 CSS px². */
+  density?: number;
+  /** CSS colors or custom property names. */
+  colors?: string[];
+  minSize?: number;
+  maxSize?: number;
+  seed?: number;
+}
+
+const {
+  density = 1.2,
+  colors = ['--color-text', '--color-text-muted', '--color-text-muted'],
+  minSize = 0.5,
+  maxSize = 1.6,
+  seed = 7,
+} = Astro.props;
+---
+
+<canvas
+  data-starfield
+  data-density={density}
+  data-colors={colors.join(',')}
+  data-min-size={minSize}
+  data-max-size={maxSize}
+  data-seed={seed}
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-0 -z-10 h-lvh w-full"
+></canvas>
+
+<script>
+  import { mountStarfield } from '../../scripts/starfield';
+  document.querySelectorAll<HTMLCanvasElement>('canvas[data-starfield]').forEach(mountStarfield);
+</script>

@@ -1,0 +1,46 @@
+---
+import Button from '../ui/Button.astro';
+import Logo from '../ui/Logo.astro';
+
+interface Cta {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  subtitle: string;
+  tagline: string;
+  cta?: Cta;
+  secondaryCta?: Cta;
+}
+
+const { title, subtitle, tagline, cta, secondaryCta } = Astro.props;
+---
+
+<section class="flex min-h-[calc(100dvh-3.75rem)] flex-col items-center justify-center gap-6 px-4 py-12 text-center">
+  <Logo />
+  <h1 class="text-4xl md:text-6xl">{title}</h1>
+  <p class="max-w-xl text-lg text-text-muted md:text-xl">{subtitle}</p>
+  <p class="font-mono text-xl md:text-2xl" aria-label={tagline}>
+    <span class="rounded bg-accent px-3 py-1" aria-hidden="true">
+      <span data-typewriter={tagline}>{tagline}</span>
+      <span class="ml-0.5 inline-block w-[1ch] animate-pulse text-brand">_</span>
+    </span>
+  </p>
+  {(cta || secondaryCta) && (
+    <div class="flex flex-col gap-3 sm:flex-row">
+      {cta && <Button href={cta.href}>{cta.label}</Button>}
+      {secondaryCta && (
+        <Button href={secondaryCta.href} variant="outline">
+          {secondaryCta.label}
+        </Button>
+      )}
+    </div>
+  )}
+</section>
+
+<script>
+  import { mountTypewriter } from '../../scripts/typewriter';
+  document.querySelectorAll<HTMLElement>('[data-typewriter]').forEach((el) => mountTypewriter(el));
+</script>

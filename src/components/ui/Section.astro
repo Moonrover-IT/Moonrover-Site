@@ -1,0 +1,35 @@
+---
+/**
+ * Page section with an optional underlined mono heading.
+ * width: "narrow" ~640px for reading, "wide" ~960px for grids.
+ */
+interface Props {
+  id?: string;
+  heading?: string;
+  width?: 'narrow' | 'wide';
+  class?: string;
+}
+
+const { id, heading, width = 'wide', class: className } = Astro.props;
+const headingId = id && heading ? `${id}-heading` : undefined;
+---
+
+<section
+  id={id}
+  aria-labelledby={headingId}
+  class:list={[
+    'mx-auto w-full px-4 py-12 md:py-16',
+    width === 'wide' ? 'max-w-5xl' : 'max-w-2xl',
+    className,
+  ]}
+>
+  {heading && (
+    <h2
+      id={headingId}
+      class="mb-8 text-2xl underline decoration-brand decoration-2 underline-offset-8 md:text-3xl"
+    >
+      {heading}
+    </h2>
+  )}
+  <slot />
+</section>

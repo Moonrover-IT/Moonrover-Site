@@ -1,0 +1,23 @@
+---
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="This page drifted off into space." noindex>
+  <div class="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center px-4 py-16">
+    <Card class="flex flex-col items-center gap-6 text-center">
+      <p class="font-mono text-6xl text-brand" aria-hidden="true">
+        404
+      </p>
+      <h1 class="text-3xl">Lost in space</h1>
+      <p class="text-text-muted">This page drifted off. Try the home page or get in touch.</p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <Button href="/">Home</Button>
+        <Button href="/contact" variant="outline">
+          Contact
+        </Button>
+      </div>
+    </Card>
+  </div>
+</BaseLayout>

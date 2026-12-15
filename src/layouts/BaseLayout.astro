@@ -1,0 +1,46 @@
+---
+import '@fontsource/courier-prime/latin-400.css';
+import '@fontsource/courier-prime/latin-700.css';
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+
+import Footer from '../components/site/Footer.astro';
+import Header from '../components/site/Header.astro';
+import SEO from '../components/site/SEO.astro';
+import Starfield from '../components/site/Starfield.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description, jsonLd, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1e293b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <SEO title={title} description={description} jsonLd={jsonLd} noindex={noindex} />
+  </head>
+  <body class="flex flex-col">
+    <a
+      href="#main"
+      class="sr-only z-[60] rounded-md bg-brand px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+    >
+      Skip to content
+    </a>
+    <Starfield />
+    <Header />
+    <main id="main" class="flex flex-1 flex-col">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

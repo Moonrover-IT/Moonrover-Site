@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import CtaBand from '../components/site/CtaBand.astro';
+import ServiceDetail from '../components/site/ServiceDetail.astro';
+import Card from '../components/ui/Card.astro';
+import FeatureList from '../components/ui/FeatureList.astro';
+import Section from '../components/ui/Section.astro';
+import { site } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getServices } from '../lib/content';
+import { services as servicesJsonLd } from '../lib/jsonld';
+
+const services = await getServices();
+const rendered = await Promise.all(
+  services.map(async (service) => ({ service, Content: (await render(service)).Content })),
+);
+---
+
+<BaseLayout
+  title="Services"
+  description="Hardware repair, software and network troubleshooting, data backup and recovery, and self-hosting setup in Port Townsend, WA."
+  jsonLd={servicesJsonLd(services)}
+>
+  <div class="mx-auto w-full max-w-5xl px-4 pt-12 md:pt-16">
+    <h1 class="text-4xl underline decoration-brand decoration-2 underline-offset-8 md:text-5xl">
+      Services
+    </h1>
+  </div>
+
+  <Section>
+    <div class="flex flex-col gap-6">
+      {rendered.map(({ service, Content }) => (
+        <ServiceDetail service={service}>
+          <Content />
+        </ServiceDetail>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="pricing" heading="Pricing">
+    <Card class="flex flex-col gap-4">
+      <p class="text-xl font-bold">{site.pricing.summary}</p>
+      <FeatureList items={[...site.pricing.notes]} />
+    </Card>
+  </Section>
+
+  <CtaBand />
+</BaseLayout>
