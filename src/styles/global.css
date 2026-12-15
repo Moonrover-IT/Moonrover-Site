@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+/*
+ * Brand tokens. Each --color-* becomes a utility: bg-bg, text-brand, border-surface, ...
+ * Values for bg/surface/text are estimated from lunardev.me; finalize here.
+ */
+@theme {
+  --color-bg: #1e293b;
+  --color-surface: #253247;
+  --color-accent: #5b6478;
+  --color-text: #e5e7eb;
+  --color-text-muted: #94a3b8;
+  --color-brand: #f52765; /* logo, icons, borders, text 24px+ (3.7:1) */
+  --color-brand-text: #f75b8a; /* links and small accent text (4.8:1) */
+
+  --font-mono: 'Courier Prime', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-bg font-sans text-text antialiased;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-dvh text-base;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-mono font-bold;
+  }
+
+  a {
+    @apply text-brand-text underline-offset-4 hover:underline;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+
+  /* Keep form inputs at 16px+ so iOS does not zoom on focus. */
+  input,
+  textarea,
+  select {
+    font-size: max(1rem, 16px);
+  }
+}
+
+/* Markdown body copy rendered from src/content. */
+@layer components {
+  .content > * + * {
+    @apply mt-4;
+  }
+
+  .content > :first-child {
+    @apply mt-0;
+  }
+
+  .content > h2 {
+    @apply mt-10 text-2xl underline decoration-brand decoration-2 underline-offset-8 md:text-3xl;
+  }
+
+  .content > h3 {
+    @apply mt-8 text-xl;
+  }
+
+  .content > ul {
+    @apply list-[square] pl-6 marker:text-brand;
+  }
+
+  .content > ol {
+    @apply list-decimal pl-6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,69 @@
+---
+/**
+ * Placeholder brand mark: a cat in a space helmet driving a moonrover.
+ * Swap for an SVG later by editing only this file.
+ * variant "full": 7-line ASCII mark (hero). "mark": one-line wordmark (header).
+ */
+interface Props {
+  variant?: 'full' | 'mark';
+  class?: string;
+}
+
+const { variant = 'full', class: className } = Astro.props;
+
+// Each line is a list of [text, isBrand] segments: helmet and wheels in brand color.
+const art: [string, boolean][][] = [
+  [['       _.---._', true]],
+  [
+    ["     .' ", true],
+    ['/\\_/\\', false],
+    [" '.", true],
+  ],
+  [
+    ['    |  ', true],
+    ['( o.o )', false],
+    ['  |', true],
+  ],
+  [
+    ["     '. ", true],
+    ['> ^ <', false],
+    [" .'", true],
+  ],
+  [["  .----'-----'----.", false]],
+  [['  |  MOONROVER IT |', false]],
+  [
+    ['  ', false],
+    ["'--(O)-----(O)--'", true],
+  ],
+];
+
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const html = art
+  .map((line) =>
+    line
+      .map(([text, brand]) =>
+        brand ? `<span class="text-brand">${escape(text)}</span>` : escape(text),
+      )
+      .join(''),
+  )
+  .join('\n');
+---
+
+{variant === 'full' ? (
+  <pre
+    role="img"
+    aria-label="Moonrover IT"
+    class:list={[
+      'w-fit font-mono text-[clamp(0.7rem,3.6vw,1.25rem)] leading-tight text-text md:text-xl',
+      className,
+    ]}
+    set:html={html}
+  />
+) : (
+  <span class:list={['inline-flex items-center gap-2 font-mono font-bold', className]}>
+    <span class="text-brand" aria-hidden="true">
+      (o.o)
+    </span>
+    <span>MOONROVER IT</span>
+  </span>
+)}

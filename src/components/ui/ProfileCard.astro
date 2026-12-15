@@ -1,0 +1,32 @@
+---
+import Card from './Card.astro';
+
+interface Props {
+  name: string;
+  role: string;
+  /** Optional photo from astro:assets later; shows the helmet glyph until then. */
+  photo?: string;
+}
+
+const { name, role, photo } = Astro.props;
+---
+
+<Card class="flex flex-col items-center gap-6 md:flex-row md:items-start">
+  {photo ? (
+    <img src={photo} alt="" class="size-32 rounded-full object-cover ring-4 ring-brand/60" />
+  ) : (
+    <div
+      aria-hidden="true"
+      class="flex size-32 shrink-0 items-center justify-center rounded-full font-mono text-2xl text-brand ring-4 ring-brand/60"
+    >
+      ( o.o )
+    </div>
+  )}
+  <div class="flex flex-col gap-2">
+    <p class="font-mono text-2xl font-bold">{name}</p>
+    <p class="text-text-muted">{role}</p>
+    <div>
+      <slot />
+    </div>
+  </div>
+</Card>

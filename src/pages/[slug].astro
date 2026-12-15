@@ -1,0 +1,27 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render, type CollectionEntry } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import ProseLayout from '../layouts/ProseLayout.astro';
+import { getPages } from '../lib/content';
+
+/** Every file in src/content/pages (except home) is served at /<file name>. */
+export const getStaticPaths = (async () => {
+  const pages = await getPages();
+  return pages
+    .filter((page) => page.id !== 'home')
+    .map((page) => ({ params: { slug: page.id }, props: { page } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: CollectionEntry<'pages'>;
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const Layout = page.data.layout === 'prose' ? ProseLayout : PageLayout;
+---
+
+<Layout title={page.data.title} description={page.data.description}>
+  <Content />
+</Layout>

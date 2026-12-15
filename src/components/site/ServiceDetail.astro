@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Card from '../ui/Card.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+
+const { service } = Astro.props;
+const { title, summary, icon, where, whereNote, priceNote } = service.data;
+
+const labels = { onsite: 'Onsite', remote: 'Remote', shop: 'In shop' } as const;
+---
+
+<Card as="article" id={service.id} class="scroll-mt-24">
+  <div class="flex flex-col gap-4 md:flex-row md:gap-6">
+    <Icon name={icon} class="size-10 shrink-0 text-brand" />
+    <div class="flex flex-col gap-3">
+      <h2 class="text-2xl">{title}</h2>
+      <p class="text-lg text-text-muted">{summary}</p>
+      <ul class="flex flex-wrap gap-2" aria-label="Where this service is available">
+        {whereNote ? (
+          <li class="rounded-full border border-accent px-3 py-1 text-sm">{whereNote}</li>
+        ) : (
+          where.map((w) => (
+            <li class="rounded-full border border-accent px-3 py-1 text-sm">{labels[w]}</li>
+          ))
+        )}
+      </ul>
+      <div class="content">
+        <slot />
+      </div>
+      {priceNote && <p class="text-sm text-brand-text">{priceNote}</p>}
+    </div>
+  </div>
+</Card>

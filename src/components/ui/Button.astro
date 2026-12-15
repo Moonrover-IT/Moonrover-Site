@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+/**
+ * One button look, many variants. Renders <a> when href is set, else <button>.
+ * Primary uses bold 20px labels: white on #F52765 is 3.9:1, which passes only as large text.
+ */
+type Variant = 'primary' | 'outline' | 'ghost';
+
+type Props = {
+  variant?: Variant;
+  href?: string;
+  class?: string;
+} & HTMLAttributes<'a'> &
+  HTMLAttributes<'button'>;
+
+const { variant = 'primary', href, class: className, ...rest } = Astro.props;
+
+const base =
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2 no-underline transition-colors hover:no-underline';
+const variants: Record<Variant, string> = {
+  primary: 'bg-brand text-xl font-bold text-white hover:bg-brand/85',
+  outline: 'border-2 border-brand text-lg text-text hover:bg-brand/15',
+  ghost: 'text-lg text-text hover:bg-surface',
+};
+const classes = [base, variants[variant], className];
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag href={href} class:list={classes} {...rest}>
+  <slot />
+</Tag>

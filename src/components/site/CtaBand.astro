@@ -1,0 +1,34 @@
+---
+import { mailHref, site, smsHref, telHref } from '../../config/site';
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+
+interface Props {
+  heading?: string;
+  text?: string;
+}
+
+const {
+  heading = 'Need a hand?',
+  text = `Request service in person, by phone, text, email, or the website form. ${site.pricing.summary}`,
+} = Astro.props;
+---
+
+<section class="mx-auto w-full max-w-5xl px-4 py-12">
+  <Card class="flex flex-col items-center gap-6 border border-brand/40 text-center">
+    <h2 class="text-2xl md:text-3xl">{heading}</h2>
+    <p class="max-w-2xl text-text-muted">{text}</p>
+    <div class="flex flex-col flex-wrap justify-center gap-3 sm:flex-row">
+      <Button href="/contact">Get help</Button>
+      <Button href={telHref} variant="outline">
+        Call {site.phone.display}
+      </Button>
+      <Button href={smsHref} variant="outline">
+        Text
+      </Button>
+      <Button href={mailHref} variant="outline">
+        Email
+      </Button>
+    </div>
+  </Card>
+</section>

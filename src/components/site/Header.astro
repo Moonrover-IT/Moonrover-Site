@@ -1,0 +1,76 @@
+---
+import { site, telHref } from '../../config/site';
+import Icon from '../ui/Icon.astro';
+import Logo from '../ui/Logo.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href;
+---
+
+<header class="sticky top-0 z-50 border-b border-surface bg-bg/95 supports-backdrop-filter:bg-bg/70 supports-backdrop-filter:backdrop-blur-md">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-2">
+    <a
+      href="/"
+      class="mr-auto flex min-h-11 items-center text-text no-underline hover:no-underline"
+    >
+      <Logo variant="mark" />
+    </a>
+
+    <!-- Mobile: tap to call + menu toggle -->
+    <a
+      href={telHref}
+      class="flex size-11 items-center justify-center rounded-md text-brand md:hidden"
+      aria-label={`Call ${site.phone.display}`}
+    >
+      <Icon name="phone" />
+    </a>
+    <button
+      type="button"
+      data-nav-toggle
+      aria-controls="site-nav"
+      aria-expanded="false"
+      aria-label="Menu"
+      class="group flex size-11 items-center justify-center rounded-md text-text md:hidden"
+    >
+      <Icon name="menu" class="size-6 group-aria-expanded:hidden" />
+      <Icon name="close" class="hidden size-6 group-aria-expanded:block" />
+    </button>
+
+    <nav
+      id="site-nav"
+      aria-label="Main"
+      data-open="false"
+      class="hidden w-full data-[open=true]:block md:block md:w-auto"
+    >
+      <ul class="flex flex-col gap-1 py-2 md:flex-row md:items-center md:gap-2 md:py-0">
+        {site.nav.map(({ label, href }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={isCurrent(href) ? 'page' : undefined}
+              class="flex min-h-11 items-center rounded-md px-3 text-text no-underline hover:bg-surface hover:no-underline aria-[current=page]:text-brand-text"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+        <li class="mx-2 hidden h-6 w-px bg-accent md:block" aria-hidden="true"></li>
+        <li class="hidden md:block">
+          <a
+            href={telHref}
+            class="flex min-h-11 items-center gap-2 rounded-md px-3 text-text no-underline hover:bg-surface hover:no-underline"
+          >
+            <Icon name="phone" class="size-5 text-brand" />
+            <span>{site.phone.display}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { mountNav } from '../../scripts/nav';
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  if (toggle) mountNav(toggle);
+</script>
